@@ -13,5 +13,6 @@ id_ed25519
 .terraform/
 *.tfstate
 *.tfstate.*
+terraform.tfvars
 
 inventory
