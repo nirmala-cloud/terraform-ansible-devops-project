@@ -1,0 +1,22 @@
+---
+- name: Deploy dynamic web application
+  hosts: webservers
+  become: yes
+
+  vars:
+    app_name: DevOps Portfolio
+    environment: Development
+
+  tasks:
+    - name: Deploy dynamic webpage
+      template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted

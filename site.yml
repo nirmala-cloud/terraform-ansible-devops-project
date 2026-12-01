@@ -1,0 +1,7 @@
+---
+- name: Configure web application
+  hosts: webservers
+  become: yes
+
+  roles:
+    - nginx

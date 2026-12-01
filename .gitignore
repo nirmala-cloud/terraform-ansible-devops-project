@@ -1,0 +1,17 @@
+# Ansible
+*.retry
+.vault_pass
+*.vault
+
+# SSH keys and credentials
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+inventory
