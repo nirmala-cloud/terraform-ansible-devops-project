@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -36,6 +37,32 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                withCredentials([
+                    string(credentialsId: 'kubernetes-token', variable: 'K8S_TOKEN'),
+                    file(credentialsId: 'kubernetes-ca', variable: 'K8S_CA')
+                ]) {
+                    sh '''
+                        kubectl \
+                          --server=https://192.168.49.2:8443 \
+                          --certificate-authority="$K8S_CA" \
+                          --token="$K8S_TOKEN" \
+                          set image deployment/devops-web-deployment \
+                          devops-web-container=$DOCKER_IMAGE:$DOCKER_TAG \
+                          -n default
+
+                        kubectl \
+                          --server=https://192.168.49.2:8443 \
+                          --certificate-authority="$K8S_CA" \
+                          --token="$K8S_TOKEN" \
+                          rollout status deployment/devops-web-deployment \
+                          -n default
+                    '''
+                }
+            }
+        }
     }
 
     post {
@@ -44,3 +71,4 @@ pipeline {
         }
     }
 }
+
